@@ -35,5 +35,8 @@ public final class Api {
     public record BlockedPeriodForm(@NotBlank String start, @NotBlank String end,
                                     @Size(max=255) String reason) {}
     public record AvailabilityBoard(List<AvailabilityView> availabilities, List<BlockedPeriodView> blockedPeriods) {}
+    public record SpecialtyAdminView(Long id, String name, String description, boolean active, long doctors) {}
+    public record SpecialtyForm(@NotBlank @Size(max=150) String name,
+                                @Size(max=2000) String description, Boolean active) {}
     public record Problem(int status, String message, Map<String,String> errors) {}
 }

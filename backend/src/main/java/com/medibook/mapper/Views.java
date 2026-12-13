@@ -12,6 +12,9 @@ public final class Views {
         return new AppointmentView(a.getId(), a.getStartDatetime(), a.getEndDatetime(), a.getStatus(),
                 a.getConsultationPrice(), card(a.getDoctor()), a.getCancellationReason());
     }
+    public static SpecialtyAdminView specialtyAdmin(Specialty s, long doctors) {
+        return new SpecialtyAdminView(s.getId(), s.getName(), s.getDescription(), s.getActive(), doctors);
+    }
     public static AvailabilityView availability(Availability a) {
         return new AvailabilityView(a.getId(), a.getDayOfWeek(), a.getStartTime().toString(),
                 a.getEndTime().toString(), a.getSlotDurationMinutes(), a.getValidFrom(), a.getValidUntil());

@@ -6,6 +6,7 @@ import DoctorsPage from "./pages/DoctorsPage";
 import DoctorProfilePage from "./pages/DoctorProfilePage";
 import AppointmentsPage from "./pages/AppointmentsPage";
 import DoctorAvailabilityPage from "./pages/DoctorAvailabilityPage";
+import AdminSpecialtiesPage from "./pages/AdminSpecialtiesPage";
 import ProtectedRoute from "./routes/ProtectedRoute";
 export default function App() {
   return (
@@ -34,6 +35,14 @@ export default function App() {
             element={
               <ProtectedRoute>
                 <DoctorAvailabilityPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/specialites"
+            element={
+              <ProtectedRoute>
+                <AdminSpecialtiesPage />
               </ProtectedRoute>
             }
           />
