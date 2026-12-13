@@ -41,7 +41,7 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.POST,"/api/auth/register","/api/auth/login").permitAll()
                 .requestMatchers(HttpMethod.GET,"/api/doctors","/api/doctors/*","/api/specialties",
                     "/swagger-ui/**","/swagger-ui.html","/v3/api-docs/**").permitAll()
-                .requestMatchers(HttpMethod.GET,"/api/auth/me").hasRole("PATIENT")
+                .requestMatchers(HttpMethod.GET,"/api/auth/me","/api/appointments").hasRole("PATIENT")
                 .anyRequest().denyAll())
             .exceptionHandling(e -> e.authenticationEntryPoint((req,res,ex) -> {
                 res.setStatus(401);

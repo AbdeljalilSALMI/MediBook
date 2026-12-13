@@ -2,8 +2,9 @@ package com.medibook.dto;
 
 import jakarta.validation.constraints.*;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.*;
-import com.medibook.enums.Role;
+import com.medibook.enums.*;
 
 public final class Api {
     private Api() {}
@@ -20,5 +21,8 @@ public final class Api {
                        Integer yearsOfExperience, BigDecimal consultationPrice) {}
     public record Profile(Card doctor, String biography, String professionalAddress) {}
     public record Results(List<Card> content, int totalPages, long totalElements) {}
+    public record AppointmentView(Long id, Instant start, Instant end, AppointmentStatus status,
+                                  BigDecimal consultationPrice, Card doctor, String cancellationReason) {}
+    public record Appointments(List<AppointmentView> content, int totalPages, long totalElements) {}
     public record Problem(int status, String message, Map<String,String> errors) {}
 }

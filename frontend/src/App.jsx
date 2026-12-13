@@ -4,10 +4,9 @@ import Home from "./pages/Home";
 import AuthPage from "./pages/AuthPage";
 import DoctorsPage from "./pages/DoctorsPage";
 import DoctorProfilePage from "./pages/DoctorProfilePage";
+import AppointmentsPage from "./pages/AppointmentsPage";
 import ProtectedRoute from "./routes/ProtectedRoute";
-import { useAuth } from "./context/AuthContext";
 export default function App() {
-  const { user } = useAuth();
   return (
     <>
       <Navbar />
@@ -25,14 +24,7 @@ export default function App() {
             path="/me"
             element={
               <ProtectedRoute>
-                <section className="panel form">
-                  <h1>Mon compte</h1>
-                  <h2>
-                    {user?.firstName} {user?.lastName}
-                  </h2>
-                  <p>{user?.email}</p>
-                  <Link to="/doctors">Consulter l’annuaire</Link>
-                </section>
+                <AppointmentsPage />
               </ProtectedRoute>
             }
           />

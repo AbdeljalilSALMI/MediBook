@@ -1,0 +1,25 @@
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.tabs button {
+  background: #ebf3ff;
+  color: var(--blue);
+  border-radius: 12px;
+  padding: 9px 18px;
+  font-weight: 600;
+}
+.tabs button:hover {
+  background: #dbe8ff;
+  color: var(--blue);
+}
+.tabs button[aria-pressed="true"] {
+  background: var(--blue);
+  color: white;
+}
+.tabs button[aria-pressed="true"]:hover {
+  background: #103f9c;
+  color: white;
+}
