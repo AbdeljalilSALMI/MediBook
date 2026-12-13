@@ -33,7 +33,7 @@ public class SecurityConfig {
                                     @Value("${frontend.url}") String origin, ObjectMapper json) throws Exception {
         var cors = new CorsConfiguration();
         cors.setAllowedOrigins(List.of(origin));
-        cors.setAllowedMethods(List.of("GET","POST","OPTIONS"));
+        cors.setAllowedMethods(List.of("GET","POST","DELETE","OPTIONS"));
         cors.setAllowedHeaders(List.of("Authorization","Content-Type"));
         return http.csrf(c -> c.disable()).cors(c -> c.configurationSource(req -> cors))
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
@@ -41,7 +41,9 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.POST,"/api/auth/register","/api/auth/login").permitAll()
                 .requestMatchers(HttpMethod.GET,"/api/doctors","/api/doctors/*","/api/specialties",
                     "/swagger-ui/**","/swagger-ui.html","/v3/api-docs/**").permitAll()
-                .requestMatchers(HttpMethod.GET,"/api/auth/me","/api/appointments").hasRole("PATIENT")
+                .requestMatchers(HttpMethod.GET,"/api/auth/me").hasAnyRole("PATIENT","DOCTOR")
+                .requestMatchers(HttpMethod.GET,"/api/appointments").hasRole("PATIENT")
+                .requestMatchers("/api/doctor/**").hasRole("DOCTOR")
                 .anyRequest().denyAll())
             .exceptionHandling(e -> e.authenticationEntryPoint((req,res,ex) -> {
                 res.setStatus(401);

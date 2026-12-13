@@ -2,7 +2,7 @@ package com.medibook.dto;
 
 import jakarta.validation.constraints.*;
 import java.math.BigDecimal;
-import java.time.Instant;
+import java.time.*;
 import java.util.*;
 import com.medibook.enums.*;
 
@@ -24,5 +24,16 @@ public final class Api {
     public record AppointmentView(Long id, Instant start, Instant end, AppointmentStatus status,
                                   BigDecimal consultationPrice, Card doctor, String cancellationReason) {}
     public record Appointments(List<AppointmentView> content, int totalPages, long totalElements) {}
+    public record AvailabilityView(Long id, Integer dayOfWeek, String startTime, String endTime,
+                                   Integer slotDurationMinutes, LocalDate validFrom, LocalDate validUntil) {}
+    public record AvailabilityForm(@NotNull @Min(1) @Max(7) Integer dayOfWeek,
+                                   @NotBlank @Pattern(regexp="([01][0-9]|2[0-3]):[0-5][0-9]") String startTime,
+                                   @NotBlank @Pattern(regexp="([01][0-9]|2[0-3]):[0-5][0-9]") String endTime,
+                                   @NotNull @Min(5) @Max(240) Integer slotDurationMinutes,
+                                   LocalDate validFrom, LocalDate validUntil) {}
+    public record BlockedPeriodView(Long id, Instant start, Instant end, String reason) {}
+    public record BlockedPeriodForm(@NotBlank String start, @NotBlank String end,
+                                    @Size(max=255) String reason) {}
+    public record AvailabilityBoard(List<AvailabilityView> availabilities, List<BlockedPeriodView> blockedPeriods) {}
     public record Problem(int status, String message, Map<String,String> errors) {}
 }

@@ -20,6 +20,9 @@ export function Navbar() {
         <nav className="flex gap-7 max-md:order-last max-md:w-full">
           <NavLink to="/">Accueil</NavLink>
           <NavLink to="/doctors">Médecins</NavLink>
+          {user?.roles?.includes("DOCTOR") && (
+            <NavLink to="/mes-disponibilites">Mes disponibilités</NavLink>
+          )}
         </nav>
         <div className="flex items-center gap-4">
           {user ? (

@@ -21,7 +21,8 @@ public class GlobalExceptionHandler {
     ResponseEntity<Problem> handle(Exception ex) {
         return switch (ex) {
             case EmailAlreadyExistsException e -> error(409,"Cette adresse e-mail est déjà utilisée.");
-            case ResourceNotFoundException e -> error(404,"Médecin introuvable.");
+            case ResourceNotFoundException e -> error(404,"Ressource introuvable.");
+            case AvailabilityOverlapException e -> error(409,"Ce créneau chevauche une disponibilité existante.");
             case AuthenticationException e -> error(401,"E-mail ou mot de passe incorrect.");
             case AccessDeniedException e -> error(403,"Accès réservé aux patients.");
             case IllegalArgumentException e -> error(400,"Paramètres invalides.");

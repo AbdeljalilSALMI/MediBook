@@ -1,0 +1,23 @@
+package com.medibook.repository;
+
+import com.medibook.entity.Availability;
+import org.springframework.data.jpa.repository.*;
+import java.time.LocalTime;
+import java.util.List;
+
+public interface AvailabilityRepository extends JpaRepository<Availability,Long> {
+    @Query("""
+        select a from Availability a
+        where a.doctor.user.email = :email and a.active
+        order by a.dayOfWeek, a.startTime
+        """)
+    List<Availability> mine(String email);
+
+    @Query("""
+        select count(a) from Availability a
+        where a.doctor.user.email = :email and a.active
+          and a.dayOfWeek = :dayOfWeek
+          and a.startTime < :endTime and a.endTime > :startTime
+        """)
+    long overlapping(String email, int dayOfWeek, LocalTime startTime, LocalTime endTime);
+}

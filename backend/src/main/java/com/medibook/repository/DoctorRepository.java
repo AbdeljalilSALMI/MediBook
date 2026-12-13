@@ -16,6 +16,11 @@ public interface DoctorRepository extends JpaRepository<Doctor,Long> {
         """)
     Page<Doctor> search(Long specialtyId, String name, Pageable pageable);
 
+
+    @EntityGraph(attributePaths = {"user"})
+    @Query("select d from Doctor d where lower(d.user.email) = lower(:email)")
+    Optional<Doctor> byUserEmail(String email);
+
     @EntityGraph(attributePaths = {"user","specialty"})
     @Query(PUBLIC + "and d.id = :id")
     Optional<Doctor> visible(Long id);

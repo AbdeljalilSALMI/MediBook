@@ -62,7 +62,10 @@ public class AuthService {
     public Token login(Login data) {
         if (data.password().getBytes(StandardCharsets.UTF_8).length > 72) throw new BadCredentialsException("Invalide");
         var auth = manager.authenticate(UsernamePasswordAuthenticationToken.unauthenticated(data.email(),data.password()));
-        if (auth.getAuthorities().stream().noneMatch(a -> "ROLE_PATIENT".equals(a.getAuthority())))
+        // US12 : la connexion est ouverte aux medecins pour la demonstration des disponibilites.
+        // La gestion multi-roles complete appartient a US02/US21 (Dev 2) et remplacera ce test.
+        if (auth.getAuthorities().stream().noneMatch(a ->
+                "ROLE_PATIENT".equals(a.getAuthority()) || "ROLE_DOCTOR".equals(a.getAuthority())))
             throw new BadCredentialsException("Invalide");
         return new Token(jwt.issue(auth.getName()));
     }
