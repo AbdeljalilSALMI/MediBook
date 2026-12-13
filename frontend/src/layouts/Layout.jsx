@@ -23,6 +23,9 @@ export function Navbar() {
           {user?.roles?.includes("DOCTOR") && (
             <NavLink to="/mes-disponibilites">Mes disponibilités</NavLink>
           )}
+          {user?.roles?.includes("ADMIN") && (
+            <NavLink to="/admin/specialites">Spécialités</NavLink>
+          )}
         </nav>
         <div className="flex items-center gap-4">
           {user ? (
