@@ -6,6 +6,7 @@ import org.springframework.data.domain.*;
 import org.springframework.data.jpa.repository.*;
 import java.time.Instant;
 import java.util.Collection;
+import java.util.List;
 
 public interface AppointmentRepository extends JpaRepository<Appointment,Long> {
     @EntityGraph(attributePaths = {"doctor","doctor.user","doctor.specialty"})
@@ -34,4 +35,12 @@ public interface AppointmentRepository extends JpaRepository<Appointment,Long> {
         order by a.startDatetime desc
         """)
     Page<Appointment> past(String email, Instant now, Collection<AppointmentStatus> statuses, Pageable pageable);
+
+    @Query("""
+        select a from Appointment a
+        where a.doctor.id = :doctorId
+          and a.startDatetime < :until and a.endDatetime > :from
+          and a.status in :statuses
+        """)
+    List<Appointment> busy(Long doctorId, Instant from, Instant until, Collection<AppointmentStatus> statuses);
 }
