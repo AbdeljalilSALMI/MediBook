@@ -35,6 +35,9 @@ public final class Api {
     public record BlockedPeriodForm(@NotBlank String start, @NotBlank String end,
                                     @Size(max=255) String reason) {}
     public record AvailabilityBoard(List<AvailabilityView> availabilities, List<BlockedPeriodView> blockedPeriods) {}
+    public record SlotView(Instant start, Instant end) {}
+    public record SlotDay(LocalDate date, List<SlotView> slots) {}
+    public record DoctorSlots(Long doctorId, String zone, List<SlotDay> days) {}
     public record SpecialtyAdminView(Long id, String name, String description, boolean active, long doctors) {}
     public record SpecialtyForm(@NotBlank @Size(max=150) String name,
                                 @Size(max=2000) String description, Boolean active) {}

@@ -39,7 +39,7 @@ public class SecurityConfig {
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(a -> a
                 .requestMatchers(HttpMethod.POST,"/api/auth/register","/api/auth/login").permitAll()
-                .requestMatchers(HttpMethod.GET,"/api/doctors","/api/doctors/*","/api/specialties",
+                .requestMatchers(HttpMethod.GET,"/api/doctors","/api/doctors/*","/api/doctors/*/slots","/api/specialties",
                     "/swagger-ui/**","/swagger-ui.html","/v3/api-docs/**").permitAll()
                 .requestMatchers(HttpMethod.GET,"/api/auth/me").hasAnyRole("PATIENT","DOCTOR","ADMIN")
                 .requestMatchers(HttpMethod.GET,"/api/appointments").hasRole("PATIENT")
