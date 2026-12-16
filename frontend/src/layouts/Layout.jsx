@@ -17,7 +17,7 @@ export function Navbar() {
     <header>
       <div className="wrap flex flex-wrap items-center justify-between gap-4 py-5">
         <Brand />
-        <nav className="flex gap-7 max-md:order-last max-md:w-full">
+        <nav className="flex flex-wrap gap-x-7 gap-y-2 max-md:order-last max-md:w-full">
           <NavLink to="/">Accueil</NavLink>
           <NavLink to="/doctors">Médecins</NavLink>
           {user?.roles?.includes("DOCTOR") && (
@@ -25,6 +25,9 @@ export function Navbar() {
           )}
           {user?.roles?.includes("ADMIN") && (
             <NavLink to="/admin/specialites">Spécialités</NavLink>
+          )}
+          {user?.roles?.includes("SECRETARY") && (
+            <NavLink to="/secretariat/rendez-vous">Créer un rendez-vous</NavLink>
           )}
         </nav>
         <div className="flex items-center gap-4">

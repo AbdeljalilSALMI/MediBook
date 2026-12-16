@@ -36,6 +36,11 @@ public class SlotService {
     @Transactional(readOnly = true)
     public DoctorSlots slots(Long doctorId, String from, int days) {
         var doctor = doctors.visible(doctorId).orElseThrow(ResourceNotFoundException::new);
+        return slots(doctor,from,days);
+    }
+
+    // Appelé dans une transaction, après contrôle de l'accès au médecin.
+    DoctorSlots slots(Doctor doctor, String from, int days) {
         var today = LocalDate.now(ZONE);
         var start = date(from, today);
         if (days < 1 || days > MAX_DAYS) throw new IllegalArgumentException();

@@ -7,6 +7,7 @@ import DoctorProfilePage from "./pages/DoctorProfilePage";
 import AppointmentsPage from "./pages/AppointmentsPage";
 import DoctorAvailabilityPage from "./pages/DoctorAvailabilityPage";
 import AdminSpecialtiesPage from "./pages/AdminSpecialtiesPage";
+import SecretaryAppointmentPage from "./pages/SecretaryAppointmentPage";
 import ProtectedRoute from "./routes/ProtectedRoute";
 export default function App() {
   return (
@@ -43,6 +44,14 @@ export default function App() {
             element={
               <ProtectedRoute>
                 <AdminSpecialtiesPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/secretariat/rendez-vous"
+            element={
+              <ProtectedRoute role="SECRETARY">
+                <SecretaryAppointmentPage />
               </ProtectedRoute>
             }
           />
