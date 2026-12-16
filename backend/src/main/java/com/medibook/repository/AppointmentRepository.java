@@ -43,4 +43,7 @@ public interface AppointmentRepository extends JpaRepository<Appointment,Long> {
           and a.status in :statuses
         """)
     List<Appointment> busy(Long doctorId, Instant from, Instant until, Collection<AppointmentStatus> statuses);
+
+    boolean existsByPatientIdAndStartDatetimeLessThanAndEndDatetimeGreaterThanAndStatusIn(
+            Long patientId, Instant until, Instant from, Collection<AppointmentStatus> statuses);
 }

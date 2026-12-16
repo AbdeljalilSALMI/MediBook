@@ -41,5 +41,9 @@ public final class Api {
     public record SpecialtyAdminView(Long id, String name, String description, boolean active, long doctors) {}
     public record SpecialtyForm(@NotBlank @Size(max=150) String name,
                                 @Size(max=2000) String description, Boolean active) {}
+    public record PatientChoice(Long id, String firstName, String lastName, String email) {}
+    public record SecretaryAppointmentForm(@NotNull @Positive Long doctorId,
+                                           @NotNull @Positive Long patientId,
+                                           @NotBlank @Size(max=40) String start) {}
     public record Problem(int status, String message, Map<String,String> errors) {}
 }
