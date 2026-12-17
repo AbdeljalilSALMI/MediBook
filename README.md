@@ -54,7 +54,7 @@ cd backend
 
 Sous Linux ou macOS, utiliser `sh mvnw` à la place de `.\mvnw.cmd`. Maven installé permet aussi d’utiliser `mvn`. Flyway applique les migrations avant la validation Hibernate. Le profil dev explicite initialise une base sans utilisateurs ni spécialités. Les profils prod et production excluent le peuplement. Utiliser une base distincte en production et omettre dev.
 
-Le jeu fictif contient 15 médecins, 8 spécialités, 5 patients, 3 secrétaires, 1 administrateur, des horaires, absences, rendez-vous, historiques et notifications. Pour tester, ouvrir Connexion et saisir DEMO_EMAIL et DEMO_PASSWORD du premier lancement. Modifier .env ensuite ne change pas le compte déjà créé. Les autres mots de passe sont aléatoires. Seuls les patients accèdent à la connexion du sprint.
+Le jeu fictif contient 15 médecins, 8 spécialités, 5 patients, 3 secrétaires, 1 administrateur, des horaires, absences, rendez-vous, historiques et notifications. Pour tester, ouvrir Connexion et saisir DEMO_EMAIL et DEMO_PASSWORD du premier lancement. Modifier .env ensuite ne change pas le compte déjà créé. Les autres mots de passe sont aléatoires. Les quatre rôles peuvent se connecter et chacun arrive dans son espace : mes rendez-vous pour un patient, disponibilités pour un médecin, secrétariat et administration pour les deux autres.
 
 ### 4. Interface dans un autre terminal
 
@@ -73,7 +73,7 @@ Ouvrir [MediBook](http://localhost:5173). Les médecins sont consultables sans c
 | Méthode | Route | Résultat |
 |---|---|---|
 | POST | /api/auth/register | firstName, lastName, email, phone, password. 201, 400 ou 409 |
-| POST | /api/auth/login | email et password. JWT dans token ou erreur 401 |
+| POST | /api/auth/login | email et password. JWT dans token et rôles du compte dans roles, ou erreur 401 |
 | GET | /api/auth/me | Compte patient avec Authorization Bearer. 401 si absent ou invalide |
 | GET | /api/doctors | content, totalPages, totalElements. page à partir de 0, size de 1 à 100 (6 par défaut), name et specialtyId facultatifs |
 | GET | /api/specialties | Spécialités actives |
