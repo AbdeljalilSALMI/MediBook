@@ -41,10 +41,9 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.POST,"/api/auth/register","/api/auth/login").permitAll()
                 .requestMatchers(HttpMethod.GET,"/api/doctors","/api/doctors/*","/api/doctors/*/slots","/api/specialties",
                     "/swagger-ui/**","/swagger-ui.html","/v3/api-docs/**").permitAll()
-                // DEBUT US14 : Dev 2 remplace ce bloc avec la gestion multi-roles US02/US21.
-                .requestMatchers(HttpMethod.GET,"/api/auth/me").hasAnyRole("PATIENT","DOCTOR","ADMIN","SECRETARY")
+                // US02 : tout compte connecté peut lire sa propre fiche, quel que soit son rôle.
+                .requestMatchers(HttpMethod.GET,"/api/auth/me").authenticated()
                 .requestMatchers("/api/secretary/**").hasRole("SECRETARY")
-                // FIN US14
                 .requestMatchers(HttpMethod.GET,"/api/appointments").hasRole("PATIENT")
                 .requestMatchers("/api/doctor/**").hasRole("DOCTOR")
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")

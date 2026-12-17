@@ -15,7 +15,7 @@ public final class Api {
                            @NotBlank @Size(min=8,max=72) String password) {}
     public record Login(@NotBlank @Email @Size(max=255) String email, @NotBlank @Size(max=72) String password) {}
     public record Account(Long id, String firstName, String lastName, String email, Set<Role> roles) {}
-    public record Token(String token) {}
+    public record Token(String token, Set<Role> roles) {}
     public record SpecialtyView(Long id, String name) {}
     public record Card(Long id, String name, String specialty, String city, String profileImage,
                        Integer yearsOfExperience, BigDecimal consultationPrice) {}

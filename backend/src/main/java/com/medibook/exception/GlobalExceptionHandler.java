@@ -26,7 +26,7 @@ public class GlobalExceptionHandler {
             case AppointmentConflictException e -> error(409,e.getMessage());
             case DuplicateResourceException e -> error(409,"Ce nom est déjà utilisé.");
             case AuthenticationException e -> error(401,"E-mail ou mot de passe incorrect.");
-            case AccessDeniedException e -> error(403,"Accès réservé aux patients.");
+            case AccessDeniedException e -> error(403,"Accès non autorisé pour ce rôle.");
             case IllegalArgumentException e -> error(400,"Paramètres invalides.");
             case org.springframework.beans.TypeMismatchException t -> error(400,"Paramètres invalides.");
             case org.springframework.web.ErrorResponse e -> error(e.getStatusCode().value(),"Requête incorrecte.");
