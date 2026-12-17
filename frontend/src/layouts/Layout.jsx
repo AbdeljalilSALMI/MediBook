@@ -1,6 +1,7 @@
 import { Link, NavLink } from "react-router-dom";
 import { HeartPulse, LogOut, UserRound } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import { LABELS, spaceOf } from "../routes/roles";
 function Brand() {
   return (
     <Link className="brand" to="/">
@@ -33,9 +34,14 @@ export function Navbar() {
         <div className="flex items-center gap-4">
           {user ? (
             <>
-              <Link to="/me" className="flex gap-2">
+              <Link
+                to={spaceOf(user.roles)}
+                className="flex items-center gap-2"
+                title="Mon espace"
+              >
                 <UserRound />
                 {user.firstName}
+                <span className="role">{LABELS[user.roles?.[0]]}</span>
               </Link>
               <button
                 aria-label="Déconnexion"
