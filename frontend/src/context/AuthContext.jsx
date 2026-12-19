@@ -15,10 +15,13 @@ export function AuthProvider({ children }) {
     }
   }, [user]);
   async function login(values) {
-    const { data } = await api.post("/auth/login", values);
-    setToken(data.token);
+    const { data: session } = await api.post("/auth/login", values);
+    setToken(session.token);
     try {
-      setUser((await api.get("/auth/me")).data);
+      const { data: account } = await api.get("/auth/me");
+      setUser(account);
+      // US02 : le compte est renvoyé pour que la page ouvre l'espace du rôle.
+      return account;
     } catch (e) {
       logout();
       throw e;

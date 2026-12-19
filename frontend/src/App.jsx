@@ -26,7 +26,7 @@ export default function App() {
           <Route
             path="/me"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute role="PATIENT">
                 <AppointmentsPage />
               </ProtectedRoute>
             }
@@ -34,7 +34,7 @@ export default function App() {
           <Route
             path="/mes-disponibilites"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute role="DOCTOR">
                 <DoctorAvailabilityPage />
               </ProtectedRoute>
             }
@@ -42,7 +42,7 @@ export default function App() {
           <Route
             path="/admin/specialites"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute role="ADMIN">
                 <AdminSpecialtiesPage />
               </ProtectedRoute>
             }

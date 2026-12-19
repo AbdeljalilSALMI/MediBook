@@ -62,14 +62,13 @@ public class AuthService {
     public Token login(Login data) {
         if (data.password().getBytes(StandardCharsets.UTF_8).length > 72) throw new BadCredentialsException("Invalide");
         var auth = manager.authenticate(UsernamePasswordAuthenticationToken.unauthenticated(data.email(),data.password()));
-        // DEBUT US12 / US18 / US14 : connexion temporaire pour ces parcours.
-        // Dev 2 remplace ce bloc avec la gestion multi-roles US02/US21.
-        if (auth.getAuthorities().stream().noneMatch(a ->
-                "ROLE_PATIENT".equals(a.getAuthority()) || "ROLE_DOCTOR".equals(a.getAuthority())
-                        || "ROLE_ADMIN".equals(a.getAuthority()) || "ROLE_SECRETARY".equals(a.getAuthority())))
-            throw new BadCredentialsException("Invalide");
-        // FIN US12 / US18 / US14
-        return new Token(jwt.issue(auth.getName()));
+        var user = users.byEmail(auth.getName()).orElseThrow(() -> new BadCredentialsException("Invalide"));
+        var roles = user.roles();
+        // US02 : un compte sans rôle n’a aucun espace à ouvrir, la connexion est refusée comme un mauvais mot de passe.
+        if (roles.isEmpty()) throw new BadCredentialsException("Invalide");
+        // Les rôles partent avec la réponse pour que l’interface ouvre le bon espace. Ils ne sont pas dans le jeton :
+        // ils sont relus en base à chaque requête, un changement de rôle s’applique donc tout de suite.
+        return new Token(jwt.issue(user.getEmail()), roles);
     }
 
     public Account me(String email) { return Views.account(users.byEmail(email).orElseThrow()); }

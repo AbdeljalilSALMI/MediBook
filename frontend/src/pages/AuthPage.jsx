@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { api, problem } from "../services/api";
+import { spaceOf } from "../routes/roles";
 import { ErrorMessage } from "../components/Common";
 const fields = [
   ["firstName", "Prénom", "text", "given-name", 100],
@@ -35,8 +36,9 @@ export default function AuthPage({ register = false }) {
         await api.post("/auth/register", values);
         navigate("/login", { replace: true, state: { created: true } });
       } else {
-        await login(values);
-        navigate("/doctors", { replace: true });
+        const account = await login(values);
+        // US02 : patient, médecin, secrétariat et administration n'arrivent pas au même endroit.
+        navigate(spaceOf(account.roles), { replace: true });
       }
     } catch (e) {
       setError(problem(e));
