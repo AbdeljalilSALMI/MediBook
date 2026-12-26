@@ -17,8 +17,8 @@ import org.springframework.transaction.annotation.Transactional;
 public class DevData implements CommandLineRunner {
     private final JdbcTemplate db;
     private final BCryptPasswordEncoder encoder;
-    @Value("${DEMO_EMAIL}") private String email;
-    @Value("${DEMO_PASSWORD}") private String password;
+    @Value("${DEMO_EMAIL:}") private String email;
+    @Value("${DEMO_PASSWORD:}") private String password;
 
     public DevData(JdbcTemplate db, BCryptPasswordEncoder encoder) {
         this.db = db;
