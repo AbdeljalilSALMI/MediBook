@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import { api, setToken } from "../services/api";
+import { api, setToken, setUnauthorizedHandler } from "../services/api";
 const AuthContext = createContext(null);
 export const useAuth = () => useContext(AuthContext);
 export function AuthProvider({ children }) {
@@ -8,6 +8,10 @@ export function AuthProvider({ children }) {
     setToken(null);
     setUser(null);
   }
+  useEffect(() => {
+    setUnauthorizedHandler(logout);
+    return () => setUnauthorizedHandler(null);
+  }, []);
   useEffect(() => {
     if (user) {
       const timer = setTimeout(logout, 1800000);
