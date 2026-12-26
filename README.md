@@ -66,6 +66,18 @@ npm.cmd run dev
 
 Ouvrir [MediBook](http://localhost:5173). Les médecins sont consultables sans connexion. Le JWT HS256 expire après 30 minutes. Un rechargement ou une déconnexion efface la session en mémoire. Pour créer le bundle, utiliser `npm.cmd run build`. Sur Unix, utiliser npm.
 
+## Comptes médecins et administration
+
+Le formulaire d’inscription propose « Patient » ou « Médecin ». Une demande médecin crée un compte fermé : pas de connexion et pas d’affichage dans l’annuaire tant que l’administrateur ne l’a pas acceptée. Le tableau de bord (`/admin`) permet d’accepter ou refuser les demandes, de désactiver ou réactiver un médecin et de consulter les patients inscrits.
+
+Pour disposer d’un administrateur dont vous connaissez le mot de passe, renseigner `ADMIN_EMAIL` et `ADMIN_PASSWORD` (8 caractères minimum) dans `.env`, avec une adresse non utilisée, puis redémarrer l’API en profil dev.
+
+| Méthode | Route | Rôle |
+|---|---|---|
+| POST | /api/auth/register-doctor | Public. Demande de compte médecin |
+| GET | /api/admin/stats, /api/admin/doctors, /api/admin/patients | ADMIN |
+| POST | /api/admin/doctors/{id}/approve, reject, disable, enable | ADMIN |
+
 ## API et validation
 
 [Swagger UI](http://localhost:8080/swagger-ui/index.html) · [OpenAPI JSON](http://localhost:8080/v3/api-docs)
@@ -90,7 +102,7 @@ Le [script SQL](docs/verify.sql) vérifie les contraintes sur la base de démons
 ## Structure et conception
 
 - backend/src/main/java/com/medibook regroupe les contrôleurs, services, dépôts, DTO, conversions, entités, énumérations, sécurité, configuration et erreurs.
-- backend/src/main/resources/db/migration contient V1 à V9. Les tests sont dans backend/src/test.
+- backend/src/main/resources/db/migration contient V1 à V10. Les tests sont dans backend/src/test.
 - frontend/src regroupe pages, composants, navigation, styles, contexte de session, hooks et client Axios. Les portraits fictifs sont dans frontend/public.
 - docs contient les [critères du sprint](docs/sprint-1.md), le [diagramme de classes](docs/classes.mmd), le [schéma ER](docs/database-schema.mmd) et le [dictionnaire](docs/data-dictionary.md).
 

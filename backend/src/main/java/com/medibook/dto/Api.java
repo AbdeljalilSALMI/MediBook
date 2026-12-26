@@ -13,6 +13,27 @@ public final class Api {
                            @NotBlank @Email @Size(max=255) String email,
                            @NotBlank @Pattern(regexp="(?=.*[0-9])[+0-9 ()-]{6,30}") String phone,
                            @NotBlank @Size(min=8,max=72) String password) {}
+    public record DoctorRegister(@NotBlank @Size(max=100) String firstName,
+                                 @NotBlank @Size(max=100) String lastName,
+                                 @NotBlank @Email @Size(max=255) String email,
+                                 @NotBlank @Pattern(regexp="(?=.*[0-9])[+0-9 ()-]{6,30}") String phone,
+                                 @NotBlank @Size(min=8,max=72) String password,
+                                 @NotNull @Positive Long specialtyId,
+                                 @NotBlank @Size(max=50) String licenseNumber,
+                                 @NotBlank @Size(max=255) String professionalAddress,
+                                 @NotBlank @Size(max=100) String city,
+                                 @NotNull @PositiveOrZero @Digits(integer=8,fraction=2) BigDecimal consultationPrice,
+                                 @NotNull @Min(0) @Max(70) Integer yearsOfExperience,
+                                 @Size(max=2000) String biography) {}
+    public record DoctorAccountView(Long id, String firstName, String lastName, String email, String phone,
+                                    String specialty, String licenseNumber, String professionalAddress, String city,
+                                    BigDecimal consultationPrice, Integer yearsOfExperience, String biography,
+                                    ApprovalStatus status, boolean enabled, Instant createdAt) {}
+    public record DoctorAccounts(List<DoctorAccountView> content, int totalPages, long totalElements) {}
+    public record PatientView(Long id, String firstName, String lastName, String email, String phone,
+                              String city, boolean enabled, Instant createdAt) {}
+    public record Patients(List<PatientView> content, int totalPages, long totalElements) {}
+    public record AdminStats(long pendingDoctors, long activeDoctors, long patients) {}
     public record Login(@NotBlank @Email @Size(max=255) String email, @NotBlank @Size(max=72) String password) {}
     public record Account(Long id, String firstName, String lastName, String email, Set<Role> roles) {}
     public record Token(String token, Set<Role> roles) {}

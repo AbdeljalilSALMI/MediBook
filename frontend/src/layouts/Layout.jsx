@@ -25,7 +25,10 @@ export function Navbar() {
             <NavLink to="/mes-disponibilites">Mes disponibilités</NavLink>
           )}
           {user?.roles?.includes("ADMIN") && (
-            <NavLink to="/admin/specialites">Spécialités</NavLink>
+            <>
+              <NavLink to="/admin" end>Tableau de bord</NavLink>
+              <NavLink to="/admin/specialites">Spécialités</NavLink>
+            </>
           )}
           {user?.roles?.includes("SECRETARY") && (
             <NavLink to="/secretariat/rendez-vous">Créer un rendez-vous</NavLink>

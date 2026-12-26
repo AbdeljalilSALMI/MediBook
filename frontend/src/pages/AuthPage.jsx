@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import DoctorFields from "../components/DoctorFields";
 import { api, problem } from "../services/api";
 import { spaceOf } from "../routes/roles";
 import { ErrorMessage } from "../components/Common";
@@ -17,13 +18,17 @@ export default function AuthPage({ register = false }) {
     { state } = useLocation(),
     { login } = useAuth();
   const [error, setError] = useState(""),
-    [busy, setBusy] = useState(false);
+    [busy, setBusy] = useState(false),
+    [doctor, setDoctor] = useState(false);
+  const asDoctor = register && doctor;
   async function submit(e) {
     e.preventDefault();
     const { confirm, ...values } = Object.fromEntries(
       new FormData(e.currentTarget),
     );
-    if (Object.values(values).some((v) => !v.trim()))
+    // La présentation est la seule information facultative.
+    const { biography, ...required } = values;
+    if (Object.values(required).some((v) => !v.trim()))
       return setError("Tous les champs sont obligatoires.");
     if (register && values.password !== confirm)
       return setError("Les mots de passe sont différents.");
@@ -33,8 +38,8 @@ export default function AuthPage({ register = false }) {
     setError("");
     try {
       if (register) {
-        await api.post("/auth/register", values);
-        navigate("/login", { replace: true, state: { created: true } });
+        await api.post(asDoctor ? "/auth/register-doctor" : "/auth/register", values);
+        navigate("/login", { replace: true, state: { created: true, doctor: asDoctor } });
       } else {
         const account = await login(values);
         // US02 : patient, médecin, secrétariat et administration n'arrivent pas au même endroit.
@@ -51,7 +56,36 @@ export default function AuthPage({ register = false }) {
       <h1>{register ? "Créer mon compte" : "Connexion"}</h1>
       {state?.created && (
         <p role="status" className="text-teal-700 mb-4">
-          Compte créé avec succès. Vous pouvez vous connecter.
+          {state.doctor
+            ? "Demande envoyée. Vous pourrez vous connecter dès que l’administrateur l’aura acceptée."
+            : "Compte créé avec succès. Vous pouvez vous connecter."}
+        </p>
+      )}
+      {register && (
+        <div role="group" aria-label="Type de compte" className="grid grid-cols-2 gap-3 mb-5">
+          {[
+            [false, "Patient"],
+            [true, "Médecin"],
+          ].map(([value, label]) => (
+            <button
+              key={label}
+              type="button"
+              aria-pressed={doctor === value}
+              className={doctor === value ? "btn" : "btn light"}
+              onClick={() => {
+                setDoctor(value);
+                setError("");
+              }}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
+      {asDoctor && (
+        <p className="mb-4">
+          Votre compte sera activé après vérification de vos informations par
+          l’administrateur.
         </p>
       )}
       <form onSubmit={submit} className="space-y-4">
@@ -85,12 +119,15 @@ export default function AuthPage({ register = false }) {
               )}
             </label>
           ))}
+        {asDoctor && <DoctorFields />}
         <ErrorMessage message={error} />
         <button disabled={busy} className="btn w-full">
           {busy
             ? "Veuillez patienter…"
             : register
-              ? "Créer mon compte"
+              ? asDoctor
+                ? "Envoyer ma demande"
+                : "Créer mon compte"
               : "Se connecter"}
         </button>
       </form>
@@ -98,7 +135,7 @@ export default function AuthPage({ register = false }) {
         className="block text-center mt-5"
         to={register ? "/login" : "/register"}
       >
-        {register ? "Déjà inscrit ? Se connecter" : "Créer un compte patient"}
+        {register ? "Déjà inscrit ? Se connecter" : "Créer un compte"}
       </Link>
     </section>
   );

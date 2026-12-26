@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import java.time.*;
 import java.math.BigDecimal;
+import com.medibook.enums.ApprovalStatus;
 
 @Entity
 @Table(name = "doctors")
@@ -50,6 +51,13 @@ public class Doctor {
     @Column(name = "active", nullable = false)
     private boolean active = true;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "approval_status", nullable = false, length = 20)
+    private ApprovalStatus approvalStatus = ApprovalStatus.APPROVED;
+
+    @Column(name = "license_number", length = 50)
+    private String licenseNumber;
+
     @org.hibernate.annotations.CreationTimestamp
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
@@ -79,6 +87,10 @@ public class Doctor {
     public void setConsultationDurationMinutes(Integer value) { this.consultationDurationMinutes = value; }
     public boolean getActive() { return active; }
     public void setActive(boolean value) { this.active = value; }
+    public ApprovalStatus getApprovalStatus() { return approvalStatus; }
+    public void setApprovalStatus(ApprovalStatus value) { this.approvalStatus = value; }
+    public String getLicenseNumber() { return licenseNumber; }
+    public void setLicenseNumber(String value) { this.licenseNumber = value; }
     public Instant getCreatedAt() { return createdAt; }
     public Instant getUpdatedAt() { return updatedAt; }
 }

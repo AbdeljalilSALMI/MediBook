@@ -12,6 +12,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 @Component
+@org.springframework.core.annotation.Order(1)
 @Profile("dev & !prod & !production")
 public class DevData implements CommandLineRunner {
     private final JdbcTemplate db;
