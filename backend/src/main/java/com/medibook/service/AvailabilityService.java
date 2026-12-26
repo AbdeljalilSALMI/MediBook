@@ -41,7 +41,8 @@ public class AvailabilityService {
         if (Duration.between(start,end).toMinutes() < form.slotDurationMinutes()) throw new IllegalArgumentException();
         LocalDate from = form.validFrom() == null ? LocalDate.now(ZONE) : form.validFrom();
         if (form.validUntil() != null && form.validUntil().isBefore(from)) throw new IllegalArgumentException();
-        if (availabilities.overlapping(email,form.dayOfWeek(),start,end) > 0) throw new AvailabilityOverlapException();
+        LocalDate until = form.validUntil() == null ? LocalDate.of(9999, 12, 31) : form.validUntil();
+        if (availabilities.overlapping(email,form.dayOfWeek(),start,end,from,until) > 0) throw new AvailabilityOverlapException();
         var a = new Availability();
         a.setDoctor(doctor(email));
         a.setDayOfWeek(form.dayOfWeek());

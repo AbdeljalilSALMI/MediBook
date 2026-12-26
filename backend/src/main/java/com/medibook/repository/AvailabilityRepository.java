@@ -28,6 +28,9 @@ public interface AvailabilityRepository extends JpaRepository<Availability,Long>
         where a.doctor.user.email = :email and a.active
           and a.dayOfWeek = :dayOfWeek
           and a.startTime < :endTime and a.endTime > :startTime
+          and a.validFrom <= :validUntil
+          and (a.validUntil is null or a.validUntil >= :validFrom)
         """)
-    long overlapping(String email, int dayOfWeek, LocalTime startTime, LocalTime endTime);
+    long overlapping(String email, int dayOfWeek, LocalTime startTime, LocalTime endTime,
+                     LocalDate validFrom, LocalDate validUntil);
 }
