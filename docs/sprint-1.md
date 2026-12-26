@@ -7,10 +7,10 @@
 | MB-9 / US03 | consulter les médecins | Liste publique paginée, médecins actifs uniquement. Portrait, spécialité, ville, expérience et prix en MAD. Chargement, erreur et liste vide visibles. |
 | MB-10 / US04 | filtrer les résultats | Spécialités actives chargées depuis l’API. Recherche partielle du nom sans distinction de casse, combinable avec la spécialité. Retour à la première page et remise à zéro. |
 | MB-11 / US05 | consulter un profil | Lien dynamique, coordonnées professionnelles, biographie et informations de la carte. Retour à la liste filtrée. Profil absent ou inactif en 404. |
-| MB-28 | disposer du schéma complet | Neuf migrations, 14 tables métier et entités, référentiel des rôles, contraintes d’intégrité et exclusions médecin et patient. |
+| MB-28 | disposer du schéma complet | Onze migrations, 14 tables métier et entités, référentiel des rôles, contraintes d’intégrité et exclusions médecin et patient. |
 
 ## Vérifications
 
 Exécuter Maven verify et la collection Postman dans l’ordre sur une base de développement avec les données de démonstration. Pour les règles de concurrence, exécuter verify.sql. Vérifier manuellement le refus d’une confirmation différente et la disparition de la session après rechargement.
 
-Les US06 à US21 sont couvertes par le schéma uniquement. La réservation, le planning, l’administration et l’envoi de notifications restent hors périmètre.
+Les US06 à US21 reposent sur le schéma. La réservation, le planning et l’administration sont aussi implémentés dans le code ; l’envoi de notifications reste hors périmètre.

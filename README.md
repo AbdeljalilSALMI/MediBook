@@ -1,6 +1,6 @@
 # MediBook
 
-Annuaire médical marocain en français. Le Sprint 1 couvre MB-7 à MB-11. MB-28 prépare les 21 histoires utilisateur en base. Les réservations, le planning, les actions administratives et l’envoi de notifications ne sont pas disponibles.
+Annuaire médical marocain en français. Le Sprint 1 couvre MB-7 à MB-11. MB-28 prépare les 21 histoires utilisateur en base. Le code couvre aussi l’inscription des médecins, leur validation par l’administration, les disponibilités et les rendez-vous.
 
 ## Prérequis
 
@@ -102,7 +102,7 @@ Le [script SQL](docs/verify.sql) vérifie les contraintes sur la base de démons
 ## Structure et conception
 
 - backend/src/main/java/com/medibook regroupe les contrôleurs, services, dépôts, DTO, conversions, entités, énumérations, sécurité, configuration et erreurs.
-- backend/src/main/resources/db/migration contient V1 à V10. Les tests sont dans backend/src/test.
+- backend/src/main/resources/db/migration contient V1 à V11. Les tests sont dans backend/src/test.
 - frontend/src regroupe pages, composants, navigation, styles, contexte de session, hooks et client Axios. Les portraits fictifs sont dans frontend/public.
 - docs contient les [critères du sprint](docs/sprint-1.md), le [diagramme de classes](docs/classes.mmd), le [schéma ER](docs/database-schema.mmd) et le [dictionnaire](docs/data-dictionary.md).
 
@@ -114,7 +114,7 @@ flowchart LR
     D --> E[Services et DTO]
     E --> F[Spring Data JPA et EntityManager]
     F --> G[(PostgreSQL)]
-    H[Flyway V1 à V9] --> G
+    H[Flyway V1 à V11] --> G
     I[DevData profil dev] --> G
     E --> J[BCrypt et JWT]
 ```

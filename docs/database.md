@@ -15,7 +15,7 @@ CREATE DATABASE medibook_db OWNER medibook_user;
 CREATE DATABASE medibook_test OWNER medibook_user;
 ```
 
-Le propriétaire doit pouvoir installer btree_gist. Sinon faire installer cette extension par l’administrateur dans chaque base. Démarrer Spring Boot pour appliquer V1–V9. Ne jamais réécrire une migration appliquée. Hibernate valide les types au démarrage. La table technique flyway_schema_history s’ajoute aux 14 tables métier.
+Le propriétaire doit pouvoir installer btree_gist. Sinon faire installer cette extension par l’administrateur dans chaque base. Démarrer Spring Boot pour appliquer V1–V11. Ne jamais réécrire une migration appliquée. Hibernate valide les types au démarrage. La table technique flyway_schema_history s’ajoute aux 14 tables métier.
 
 ## Consultation
 
