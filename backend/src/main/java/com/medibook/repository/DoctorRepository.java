@@ -55,6 +55,9 @@ public interface DoctorRepository extends JpaRepository<Doctor,Long> {
     @Query("select d from Doctor d where d.id = :id")
     Optional<Doctor> lockById(Long id);
 
+    @Query("select d.specialty.id, count(d) from Doctor d group by d.specialty.id")
+    List<Object[]> countBySpecialty();
+
     long countByApprovalStatus(ApprovalStatus status);
 
     long countByApprovalStatusAndUserEnabledTrue(ApprovalStatus status);
