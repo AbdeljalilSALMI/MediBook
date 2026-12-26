@@ -53,8 +53,10 @@ export default function DoctorAvailabilityPage() {
       await action();
       setNotice(message);
       setVersion((v) => v + 1);
+      return true;
     } catch (e) {
       setError(problem(e));
+      return false;
     } finally {
       setBusy(false);
     }
@@ -73,7 +75,9 @@ export default function DoctorAvailabilityPage() {
           validUntil: slot.validUntil || null,
         }),
       "Créneau ajouté.",
-    ).then(() => setSlot({ ...blankSlot, validFrom: today() }));
+    ).then((ok) => {
+      if (ok) setSlot({ ...blankSlot, validFrom: today() });
+    });
   }
 
   function addPeriod(e) {
@@ -86,7 +90,9 @@ export default function DoctorAvailabilityPage() {
           reason: period.reason,
         }),
       "Indisponibilité enregistrée.",
-    ).then(() => setPeriod(blankPeriod));
+    ).then((ok) => {
+      if (ok) setPeriod(blankPeriod);
+    });
   }
 
   const remove = (url, message) => run(() => api.delete(url), message);
