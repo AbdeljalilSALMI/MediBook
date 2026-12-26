@@ -22,7 +22,8 @@ const moment = new Intl.DateTimeFormat("fr-FR", {
   timeStyle: "short",
   timeZone: zone,
 });
-const today = () => new Date().toISOString().slice(0, 10);
+const isoDay = new Intl.DateTimeFormat("fr-CA", { timeZone: zone });
+const today = () => isoDay.format(new Date());
 
 const blankSlot = {
   dayOfWeek: "1",
