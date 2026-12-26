@@ -12,3 +12,5 @@ dist/
 *.class
 .vscode/
 .DS_Store
+
+ISSUES.md
