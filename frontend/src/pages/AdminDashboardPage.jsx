@@ -10,7 +10,8 @@ const TABS = [
   ["patients", "Patients"],
 ];
 
-const date = (value) => new Date(value).toLocaleDateString("fr-MA");
+const date = (value) =>
+  new Date(value).toLocaleDateString("fr-MA", { timeZone: "Africa/Casablanca" });
 
 function statusOf(d) {
   if (d.status === "PENDING") return ["En attente", "text-amber-700"];
