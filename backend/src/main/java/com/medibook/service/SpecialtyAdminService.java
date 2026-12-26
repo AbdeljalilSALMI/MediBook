@@ -6,6 +6,7 @@ import com.medibook.exception.DuplicateResourceException;
 import com.medibook.exception.ResourceNotFoundException;
 import com.medibook.mapper.Views;
 import com.medibook.repository.SpecialtyRepository;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
@@ -33,7 +34,7 @@ public class SpecialtyAdminService {
         s.setName(name);
         s.setDescription(blankToNull(form.description()));
         s.setActive(form.active() == null || form.active());
-        specialties.save(s);
+        saveUnique(s);
         return Views.specialtyAdmin(s, 0);
     }
 
@@ -45,6 +46,7 @@ public class SpecialtyAdminService {
         s.setName(name);
         s.setDescription(blankToNull(form.description()));
         if (form.active() != null) s.setActive(form.active());
+        saveUnique(s);
         return Views.specialtyAdmin(s, specialties.doctorsUsing(s.getId()));
     }
 
@@ -60,6 +62,16 @@ public class SpecialtyAdminService {
         var s = specialties.findById(id).orElseThrow(ResourceNotFoundException::new);
         s.setActive(true);
         return Views.specialtyAdmin(s, specialties.doctorsUsing(s.getId()));
+    }
+
+    private void saveUnique(Specialty s) {
+        try {
+            specialties.saveAndFlush(s);
+        } catch (DataIntegrityViolationException e) {
+            if (e.getMostSpecificCause() instanceof java.sql.SQLException sql && "23505".equals(sql.getSQLState()))
+                throw new DuplicateResourceException();
+            throw e;
+        }
     }
 
     private static String blankToNull(String value) {
