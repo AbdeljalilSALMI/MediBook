@@ -33,12 +33,12 @@ public class SecurityConfig {
                                     @Value("${frontend.url}") String origin, ObjectMapper json) throws Exception {
         var cors = new CorsConfiguration();
         cors.setAllowedOrigins(List.of(origin));
-        cors.setAllowedMethods(List.of("GET","POST","DELETE","OPTIONS"));
+        cors.setAllowedMethods(List.of("GET","POST","PUT","DELETE","OPTIONS"));
         cors.setAllowedHeaders(List.of("Authorization","Content-Type"));
         return http.csrf(c -> c.disable()).cors(c -> c.configurationSource(req -> cors))
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(a -> a
-                .requestMatchers(HttpMethod.POST,"/api/auth/register","/api/auth/login").permitAll()
+                .requestMatchers(HttpMethod.POST,"/api/auth/register","/api/auth/register-doctor","/api/auth/login").permitAll()
                 .requestMatchers(HttpMethod.GET,"/api/doctors","/api/doctors/*","/api/doctors/*/slots","/api/specialties",
                     "/swagger-ui/**","/swagger-ui.html","/v3/api-docs/**").permitAll()
                 // US02 : tout compte connecté peut lire sa propre fiche, quel que soit son rôle.

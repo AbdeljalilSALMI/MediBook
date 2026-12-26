@@ -78,6 +78,8 @@ Informations professionnelles et tarif courant en MAD.
 | city | varchar(100) | oui | — |
 | consultation_price | numeric(10,2) | oui | check (consultation_price >= 0 and consultation_price <> 'NaN') |
 | years_of_experience | integer | oui | check (years_of_experience >= 0) |
+| approval_status | varchar(20) | oui | default APPROVED, PENDING, APPROVED ou REJECTED |
+| license_number | varchar(50) | non | numéro d’inscription à l’Ordre |
 | profile_image | varchar(500) | non | — |
 | consultation_duration_minutes | integer | oui | default 30 check (consultation_duration_minutes > 0) |
 | active | boolean | oui | default true |

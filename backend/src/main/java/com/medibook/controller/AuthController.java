@@ -14,6 +14,10 @@ public record AuthController(AuthService service) {
     @ResponseStatus(HttpStatus.CREATED)
     public Account register(@Valid @RequestBody Register data) { return service.register(data); }
 
+    @PostMapping("/register-doctor")
+    @ResponseStatus(HttpStatus.CREATED)
+    public Account registerDoctor(@Valid @RequestBody DoctorRegister data) { return service.registerDoctor(data); }
+
     @PostMapping("/login")
     public Token login(@Valid @RequestBody Login data) { return service.login(data); }
 

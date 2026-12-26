@@ -3,7 +3,7 @@ export const SPACES = {
   PATIENT: "/me",
   DOCTOR: "/mes-disponibilites",
   SECRETARY: "/secretariat/rendez-vous",
-  ADMIN: "/admin/specialites",
+  ADMIN: "/admin",
 };
 export const LABELS = {
   PATIENT: "Patient",

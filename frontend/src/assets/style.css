@@ -251,7 +251,8 @@ label {
   font-size: 15px;
 }
 input,
-select {
+select,
+textarea {
   width: 100%;
   background: white;
   border: 1px solid #cbd9e7;
@@ -263,6 +264,9 @@ select {
   font-weight: 400;
   color: #102e50;
   height: 48px;
+}
+textarea {
+  height: auto;
 }
 :focus-visible {
   outline: 3px solid #3895ff;
