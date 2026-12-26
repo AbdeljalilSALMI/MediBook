@@ -6,7 +6,7 @@ import { useApi } from "../hooks/useApi";
 import { api, problem } from "../services/api";
 import { LoadingSpinner, ErrorMessage } from "../components/Common";
 
-const blank = { id: null, name: "", description: "" };
+const blank = { id: null, name: "", description: "", active: true };
 
 export default function AdminSpecialtiesPage() {
   const { user } = useAuth();
@@ -38,7 +38,7 @@ export default function AdminSpecialtiesPage() {
 
   async function submit(e) {
     e.preventDefault();
-    const body = { name: form.name, description: form.description, active: true };
+    const body = { name: form.name, description: form.description, active: form.active };
     const done = editing
       ? await run(() => api.put("/admin/specialties/" + form.id, body), "Spécialité modifiée.")
       : await run(() => api.post("/admin/specialties", body), "Spécialité créée.");
@@ -46,7 +46,7 @@ export default function AdminSpecialtiesPage() {
   }
 
   function edit(s) {
-    setForm({ id: s.id, name: s.name, description: s.description || "" });
+    setForm({ id: s.id, name: s.name, description: s.description || "", active: s.active });
     setError("");
     setNotice("");
   }
