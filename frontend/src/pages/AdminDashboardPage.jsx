@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useApi } from "../hooks/useApi";
 import { api, problem } from "../services/api";
@@ -42,10 +42,12 @@ function Doctors({ pendingOnly, version, busy, act }) {
   const { data, error } = useApi(
     `/admin/doctors?page=${page}${pendingOnly ? "&status=PENDING" : ""}&v=${version}`,
   );
+  useEffect(() => {
+    // La dernière demande d'une page vient d'être traitée : revenir à la page précédente.
+    if (page > 0 && data && data.content.length === 0) setPage(page - 1);
+  }, [page, data]);
   if (error) return <ErrorMessage message={error} />;
   if (!data) return <LoadingSpinner />;
-  // La dernière demande d'une page vient d'être traitée : revenir à la page précédente.
-  if (page > 0 && data.content.length === 0) setPage(page - 1);
   if (data.totalElements === 0)
     return <p>{pendingOnly ? "Aucune demande en attente." : "Aucun médecin."}</p>;
 
